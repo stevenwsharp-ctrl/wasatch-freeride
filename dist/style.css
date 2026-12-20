@@ -9,3 +9,42 @@
 @media(pointer:coarse),(max-width:760px){#touch{bottom:max(13px,env(safe-area-inset-bottom));left:8px;right:8px}#touch .touchgroup{width:min(100%,480px);justify-content:center;gap:5px}.touchgroup button{width:auto;flex:1;min-width:0;height:64px;font-size:clamp(8px,2.35vw,11px);padding:3px}.touchgroup button b{font-size:25px}.touchgroup button small{display:none}#dragHint{display:block;bottom:calc(max(13px,env(safe-area-inset-bottom)) + 75px)}#liftPrompt{bottom:125px}.skiData{font-size:9px}#message{max-width:92%;white-space:normal}}
 @media(max-height:460px) and (orientation:landscape){#dragHint{bottom:79px}#touch .touchgroup{width:380px}.touchgroup button{height:51px}#scorebox{top:135px}#mapbox{width:100px}#message{top:30%}}
 .entranceLabel{background:#102a3cec;color:#d6ff72;border-color:#d6ff72a0;font-size:11px;letter-spacing:.8px}#cliffRead{color:#ffd19b;font-size:10px;font-weight:800}
+
+/* Opening flyover */
+body.intro #hud,body.intro #worldLabels,body.intro #screen{display:none!important}
+#intro{position:absolute;inset:0;display:none;pointer-events:none;background:radial-gradient(ellipse at 60% 45%,transparent 50%,#071a2c66 100%),linear-gradient(100deg,#061a2d88,transparent 45%),linear-gradient(transparent 70%,#061524aa)}
+body.intro #intro{display:block}
+#intro button,#intro a{pointer-events:auto}
+.introTop{display:none}
+.introMain{position:absolute;left:clamp(20px,4.5vw,64px);top:clamp(20px,5vh,56px);text-align:left;max-width:min(640px,92vw)}.introMain:before{content:'LITTLE COTTONWOOD CANYON · UTAH';display:block;font-size:11px;letter-spacing:2.4px;font-weight:800;color:#d6ff72;margin-bottom:12px;text-shadow:0 1px 8px #061524}
+.introTitle{margin:0;font-weight:950;line-height:.84;letter-spacing:-.04em;font-size:clamp(52px,8.2vw,124px);text-shadow:0 8px 40px #0a223a77}
+.introTitle span{display:block;color:#fff;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.introTitle i{display:block;font-style:normal;background:linear-gradient(100deg,#d6ff72 20%,#ffffff 45%,#d6ff72 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.4s .15s cubic-bezier(.2,.8,.2,1) both,shine 5s 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 26px #0a223a88)}
+@keyframes rise{from{opacity:0;transform:translateY(40px);letter-spacing:.1em}to{opacity:1;transform:none}}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.introTag{font-size:clamp(16px,2.1vw,22px);color:#fff;text-shadow:0 2px 14px #0a223a;margin:14px 0 0;animation:rise 1.4s .35s both}
+#introLoad{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:1px;color:#e8f4ff;background:#0b213bb0;border:1px solid #fff3;border-radius:999px;padding:10px 18px}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid #fff4;border-top-color:#d6ff72;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#introActions{position:fixed;right:clamp(18px,4vw,48px);bottom:clamp(44px,8vh,80px);display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;animation:rise .9s both}#introLoad{margin-top:22px}
+.ride.big{min-width:220px;padding:16px 26px;font-size:22px;letter-spacing:2px;font-weight:900;border-radius:14px;background:#d6ff72;color:#102b39;border:0;box-shadow:0 10px 34px #0a223a66;transition:transform .15s}
+.ride.big small{display:block;font-size:10px;letter-spacing:2.4px;color:#2c4a3a;margin-bottom:2px}
+.ride.big.alt{background:#ffffffe8}.ride.big:hover{transform:translateY(-3px) scale(1.03);background:#e6ff9c}.ride.big.alt:hover{background:#fff}
+#introCaption{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(44px,8vh,80px);opacity:0;text-shadow:0 2px 16px #061524}
+#introCaption.show{animation:cap 1.6s ease both}@keyframes cap{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+#introCaption b{display:block;font-size:clamp(20px,2.6vw,30px);letter-spacing:3px;font-weight:900;color:#fff}
+#introCaption span{font-size:13px;letter-spacing:2px;color:#d6ff72;font-weight:750;text-transform:uppercase}
+.introFoot{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:10.5px;color:#d9e6ef;text-shadow:0 1px 6px #061524}.introFoot a{color:#d9e6ef}
+#peakLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.peak{position:absolute;left:0;top:0;opacity:0;transition:opacity .6s;text-align:center;white-space:nowrap;padding-bottom:26px}
+.peak.show{opacity:1}.peak b{display:block;font-size:13px;letter-spacing:1.5px;color:#fff;text-transform:uppercase;text-shadow:0 2px 10px #061524}
+.peak span{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#d6ff72;text-shadow:0 1px 8px #061524}
+.peak:after{content:'';position:absolute;left:50%;bottom:0;height:22px;border-left:1.5px solid #ffffffcc}
+.linkish{background:none!important;border:0;color:#d6ff72;padding:0 0 10px;font-size:13px}
+@media(max-width:760px){.ride.big{min-width:0;flex:1;font-size:17px;padding:13px 14px}#introActions{left:16px;right:16px;bottom:64px;flex-wrap:nowrap}#introCaption{bottom:150px}.introMain{left:18px;top:18px}}
+/* Speed and flow */
+#speedfx{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 46%,#ffffff00 0deg,#ffffff00 2.2deg,#ffffff55 2.6deg,#ffffff00 3deg);-webkit-mask:radial-gradient(ellipse at 50% 46%,transparent 34%,#000 78%);mask:radial-gradient(ellipse at 50% 46%,transparent 34%,#000 78%)}
+body.intro #speedfx{display:none}
+#flowbar{position:relative;width:150px;height:14px;margin-top:8px;background:#0b213bcc;border:1px solid #fff3;border-radius:7px;overflow:hidden}
+#flowFill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#5fd3ff,#d6ff72);transition:width .15s}
+#flowRead{position:absolute;inset:0;font-size:9px;font-weight:900;letter-spacing:1.6px;line-height:14px;text-align:center;color:#fff;text-shadow:0 1px 3px #000}
+#flowbar.boost #flowFill{background:linear-gradient(90deg,#ff8a3d,#ffe066,#ff8a3d);background-size:200% 100%;animation:shine .6s linear infinite}
