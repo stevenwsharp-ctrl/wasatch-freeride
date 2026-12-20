@@ -1,0 +1,24 @@
+# Wasatch Freeride
+An original 3D browser ski prototype on true-scale Little Cottonwood Canyon terrain. Serve `dist` with a static server (e.g. `python3 -m http.server 8080 --directory dist`). No external runtime dependencies.
+
+Controls: A/D or arrows carve, W/up tuck (skate when slow), S/down brake, Space jump, E ride a nearby lift, R restart, C cycle camera, Escape pause. Touch controls appear on mobile. GUIDE toggles mapped route traces; LABELS toggles nearby landmarks. Filtering/searching exposes the entire playable mapped run directory plus approximate local study areas. Lift rides are time-compressed.
+
+## Data and architecture
+- `terrain.js`: coordinate and height provider. Includes the 641 × 513 Mapzen Terrarium DEM at 14.51 m, the 2334 × 1834 USGS 3DEP grid at 3 m, and all 147 one-meter residual tiles (35 compressed packages), copied from Steven Sharp's Snowfield project. Heights are in meters, x east, z south. The 1 m data is streamed near the player; display meshes use adaptive 2–48 m spacing (3 m minimum on touch devices) and physics uses loaded 1 m elevations. The HUD reports DEM source spacing rather than mesh spacing.
+- `naip.jpg`: historical USGS aerial imagery, blended with simulated snow and lighting; not a current photo or snow conditions report.
+- `cover.bin`: Snowfield's historical imagery-derived tree/rock likelihood; vegetation is procedurally scattered according to these probabilities, not surveyed tree locations.
+- `runs.json` and `lifts.json`: Snowfield's OpenSkiMap data, © OpenStreetMap contributors, ODbL.
+- `resort-structures.json`: derived from OpenStreetMap API map extracts (20 Dec 2026), with five bounding boxes covering both resort base areas and terrain. 147 building footprints (143 rendered after filtering, plus fallback locations as applicable); mapped lift pylon nodes and aerialway paths, OSM object IDs retained. Model height, roofs, facade details, cable heights, sag, and inferred pylons (where no pylon nodes are available) are approximations. Source objects may lag current construction. Local study areas are based on Snowfield's catalog zones, not verified entrances; Zipper Gate has no known coordinate and is intentionally not plotted.
+- `world.js`: mapped building extrusions, tower models, ropeway/chair rendering, OSM-derived position data, cover-derived forest simulation.
+- `game.js`: input, skiing, camera, HUD, guides, lift rides and scoring.
+- Three.js distributed under MIT, see `dist/THREE-LICENSE.txt`.
+
+## Sources
+- OpenStreetMap: https://www.openstreetmap.org/copyright (data ODbL; derived OSM data sets remain ODbL).
+- OpenSkiMap: https://openskimap.org/
+- USGS 3DEP: https://www.usgs.gov/3d-elevation-program
+- USGS NAIP: https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer
+- Mapzen: https://registry.opendata.aws/terrain-tiles/
+- Snowfield: https://github.com/stevenwsharp-ctrl/snowfield
+
+The simulation is arcade-oriented and not a validated ski model; not a real-world navigation, patrol, or avalanche-safety tool.
