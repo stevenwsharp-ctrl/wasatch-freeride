@@ -22,3 +22,8 @@ Controls: A/D or arrows carve, W/up tuck (skate when slow), S/down brake, Space 
 - Snowfield: https://github.com/stevenwsharp-ctrl/snowfield
 
 The simulation is arcade-oriented and not a validated ski model; not a real-world navigation, patrol, or avalanche-safety tool.
+
+### Touch & tricks (v3)
+Drag anywhere in the world: left/right to carve, up to tuck, down to brake; release to center. The on-screen buttons work independently of the steering pointer. Jump (Space), backflip (Q), frontflip (F), 360 (X), grab (G). A trick button can pop off the ground or begin a trick in the air; complete it before landing to earn points. Several completed tricks in one jump earn a combo bonus. Incomplete tricks slow the skier.
+
+Snowfield/POW integration: the saved December 15, 2026 10:00 MT Open-Meteo zone snapshot is included in `dist/pow-snapshot.json`. A simplified POW calculation combines terrain elevation, wind shelter, approximate morning shade, temperature, snow-depth, and shared rock/tree cover rasters. It varies rendered snow cover and local ski friction/spray; the same 3DEP DEM and 1m detail remain the source of geometry. POW modeled snow is a historical scenario, not a live report; powder/packed/firm are fictional gameplay presets. 
