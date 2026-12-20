@@ -1,4 +1,7 @@
 # Wasatch Freeride
+
+**[▶ Play Wasatch Freeride](https://stevenwsharp-ctrl.github.io/wasatch-freeride/)**
+
 An original 3D browser ski prototype on true-scale Little Cottonwood Canyon terrain. Serve `dist` with a static server (e.g. `python3 -m http.server 8080 --directory dist`). No external runtime dependencies.
 
 Controls: A/D or arrows carve, W/up tuck (skate when slow), S/down brake, Space jump, E ride a nearby lift, R restart, C cycle camera, Escape pause. Touch controls appear on mobile. GUIDE toggles mapped route traces; LABELS toggles nearby landmarks. Filtering/searching exposes the entire playable mapped run directory plus approximate local study areas. Lift rides are time-compressed.
